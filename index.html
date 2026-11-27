@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>留留鸟 · 在韩留学生交流与互助</title>
+  <meta name="description" content="留留鸟是为在韩留学生提供交流、互助与信息分享的社区：生活、学业互助、碎碎念、二手、消息，都在一个 App 里。">
+  <meta name="theme-color" content="#F5F8FF">
+  <link rel="icon" type="image/png" href="assets/logo-256.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 图标：路径取自 App 内置的 TDesign 图标（assets/app_ui/icons，MIT 许可） -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.8027 15.8037L21.106 21.107"/><path d="M15.8033 15.8033C12.8744 18.7322 8.12563 18.7322 5.1967 15.8033C2.26777 12.8744 2.26777 8.12563 5.1967 5.1967C8.12563 2.26777 12.8744 2.26777 15.8033 5.1967C18.7322 8.12563 18.7322 12.8744 15.8033 15.8033Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.6624 3.04042 17.0817 4.73686 18.8737L3 22H12Z"/></symbol>
+  <symbol id="i-like" viewBox="0 0 24 24"><path d="M3 21V11M8 11V21H19.1529C19.6417 21 20.0589 20.6466 20.1393 20.1644L21.8059 10.1644C21.9075 9.55487 21.4375 9 20.8195 9H14.5V5.54138C14.5 4.07486 13.4398 2.82329 11.9932 2.5822L11.5 2.5L8 11Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4H5V21L12 16L19 21V11"/><path d="M16 4H19M19 4H22M19 4V7M19 4V1"/></symbol>
+  <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10C20 16.5 12 22 12 22C12 22 4 16.4992 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10Z"/><path d="M15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><path d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z"/><path d="M12 6.5L12 12L15 15"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M10.8788 21.6066L2.39355 13.1214L11.5149 4.01475L20.0002 4L20.0002 12.5L10.8788 21.6066Z"/><path d="M15.9966 7.99976H16.0005L16.0005 8.00366L15.9966 8.00366V7.99976Z"/></symbol>
+  <symbol id="i-education" viewBox="0 0 24 24"><path d="M21 9.15039V15.0004M6 11.0996V17.4996C6 19.4326 8.68629 20.9996 12 20.9996C15.3137 20.9996 18 19.4326 18 17.4996V11.0996L12 14.9996L6 11.0996ZM12 2L2 8.5L12 15L22 8.5L12 2Z"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><path d="M16 8C16 10.2091 14.2091 12 12 12C9.79086 12 8 10.2091 8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8Z"/><path d="M5 19C5 16.7909 6.79086 15 9 15H15C17.2091 15 19 16.7909 19 19V21H5V19Z"/><path d="M7 4C4.79086 4 3 5.79086 3 8C3 10.2091 4.79086 12 7 12C3.68629 12 1 14.6863 1 18V21M23 21V18C23 14.6863 20.3137 12 17 12C19.2091 12 21 10.2091 21 8C21 5.79086 19.2091 4 17 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M4.49951 11H19.4995V21H4.49951V11Z"/><path d="M6.99951 7C6.99951 4.23858 9.23809 2 11.9995 2C14.7609 2 16.9995 4.23858 16.9995 7V11H6.99951V7Z"/><path d="M9.99951 16H13.9995"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M13.5 17L9 10L2 21H22L16 13L13.5 17Z"/><path d="M17.5 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12L2 20.5L21.5 12L2 3.5L5 12ZM5 12H10"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path d="M8 9V11M16 9V11M8.53516 15C9.22678 16.1956 10.5195 17 12 17C13.4806 17 14.7733 16.1956 15.4649 15"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 8V13L3 16V19H21V16L19 13V8C19 4.13401 15.866 1 12 1C8.13401 1 5 4.13401 5 8Z"/><path d="M8.5 19H15.5C15.5 20.933 13.933 22.5 12 22.5C10.067 22.5 8.5 20.933 8.5 19Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z"/><path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21H20Z"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><path d="M5 2H19V22H5V2Z"/><path d="M12 18H12.0039V18.0039H12V18Z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M13.0002 6.5L3.0005 16.4998L3.00049 21.0007L7.50024 20.9998L17.5002 10.9998M13.0002 6.5L17.0002 2.5L21.5002 7L17.5002 10.9998M13.0002 6.5L17.5002 10.9998"/><path d="M21 21.0008L14 21"/></symbol>
+  <symbol id="i-blocked" viewBox="0 0 24 24"><path d="M10 15H8C5.23858 15 3 17.2386 3 20V21H10.0508M16 7.5C16 9.98528 13.9853 12 11.5 12C9.01472 12 7 9.98528 7 7.5C7 5.01472 9.01472 3 11.5 3C13.9853 3 16 5.01472 16 7.5Z"/><path d="M20.4749 15.5251L15.5251 20.4749M21.182 21.182C19.4246 22.9393 16.5754 22.9393 14.818 21.182C13.0607 19.4246 13.0607 16.5754 14.818 14.818C16.5754 13.0607 19.4246 13.0607 21.182 14.818C22.9393 16.5754 22.9393 19.4246 21.182 21.182Z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5L12 19M19 12L5 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M11.9997 4C6.86881 4 2.52275 7.36017 1.04199 12C2.52275 16.6398 6.86881 20 11.9997 20C17.1306 20 21.4766 16.6398 22.9574 12C21.4766 7.36017 17.1306 4 11.9997 4Z"/><path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><path d="M21.5002 11V21H2.5002L2.5002 11L21.5002 11Z"/><path d="M14.5 16C14.5 17.3807 13.3807 18.5 12 18.5C10.6193 18.5 9.5 17.3807 9.5 16C9.5 14.6193 10.6193 13.5 12 13.5C13.3807 13.5 14.5 14.6193 14.5 16Z"/><path d="M4 11L14.1465 2.1L16.9636 6.05M20.8 11L19 5.67L7.5 9.6"/></symbol>
+  <!-- 以下为本页补充绘制的图标 -->
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M6 10h12v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7Z"/><path d="M6.5 10a5.5 5.5 0 0 1 11 0"/><path d="M8.5 3.5 10 6M15.5 3.5 14 6M3.5 10.5v5M20.5 10.5v5M9.5 19v2.5M14.5 19v2.5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.6-1.2-1.7-1.2-3 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3Z"/><path d="M7.5 12.5h.01M9.5 8h.01M14.5 7.5h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v8.5h14V12"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4.5h18v11.5H3zM9 20h6M12 16v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.2 5.2 7.6 4.6 4 4.6v13.3c3.6 0 6.2.6 8 1.9 1.8-1.3 4.4-1.9 8-1.9V4.6c-3.6 0-6.2.6-8 1.9ZM12 6.5v13.3"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8.5 3.5h7l3 8h-13l3-8ZM12 11.5V20M8 20.5h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 10 18 19.5 7"/></symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="留留鸟 首页">
+      <img class="brand__logo" src="assets/logo.svg" alt="" width="36" height="36">
+      <span class="brand__name">留留鸟</span>
+    </a>
+    <nav class="nav__links" aria-label="页面导航">
+      <a href="#boards">板块</a>
+      <a href="#community">社区</a>
+      <a href="#treehole">碎碎念</a>
+      <a href="#market">二手</a>
+      <a href="#message">消息</a>
+    </nav>
+    <a class="btn btn--amber btn--sm" href="#download">
+      <svg class="icon"><use href="#i-download"/></svg>下载 App
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ───────────── 首屏 ───────────── -->
+  <section class="hero">
+    <div class="aurora" aria-hidden="true">
+      <i class="aurora__blob aurora__blob--mint"></i>
+      <i class="aurora__blob aurora__blob--pink"></i>
+      <i class="aurora__blob aurora__blob--blue"></i>
+    </div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><img src="assets/logo.svg" alt="" width="22" height="22">在韩留学生交流与互助</p>
+        <h1>在韩留学的<br>大事小事，<br>来留留鸟聊聊。</h1>
+        <p class="lead">留留鸟是为在韩留学生提供交流、互助与信息分享的社区。逛帖子、找同学帮忙、匿名说点心里话、转手闲置，都在一个 App 里。</p>
+        <div class="hero__cta">
+          <a class="btn btn--amber" href="#download"><svg class="icon"><use href="#i-download"/></svg>下载 Android 版</a>
+          <a class="btn btn--ghost" href="#boards">看看有哪些功能<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="hero__note">不登录也能先「随便逛逛」</p>
+      </div>
+
+      <figure class="hero__phone">
+        <div class="phone" role="img" aria-label="留留鸟社区页界面示意">
+          <div class="phone__screen">
+            <div class="app-topics">
+              <span>精选</span><span class="is-active">生活</span><span>学业互助</span><span>碎碎念</span><span>二手</span>
+            </div>
+            <div class="app-trust">
+              <span class="is-active">全部</span><span>校友圈</span><span>仅本校</span>
+              <svg class="icon"><use href="#i-search"/></svg>
+            </div>
+            <article class="app-post">
+              <h4>学校附近有适合聚餐的中餐馆吗？</h4>
+              <p>刚搬到学校附近，想找一家周末能坐六七个人的店，人均两万韩元左右，最好能提前订位。</p>
+              <div class="app-tags"><span class="tag tag--help">#求助</span></div>
+              <div class="app-meta"><span>示例大学 · 12分钟前</span><span><svg class="icon"><use href="#i-like"/></svg>18</span><span><svg class="icon"><use href="#i-chat"/></svg>7</span></div>
+            </article>
+            <article class="app-post">
+              <h4>刚到韩国第一周要办的几件事</h4>
+              <p>外国人登录证、银行卡、手机卡的办理顺序和要带的材料，按我自己踩过的坑整理了一遍。</p>
+              <div class="app-tags"><span class="tag tag--exp">#经验</span><span class="tag tag--res">#资源</span></div>
+              <div class="app-meta"><span>示例大学 · 1小时前</span><span><svg class="icon"><use href="#i-like"/></svg>126</span><span><svg class="icon"><use href="#i-chat"/></svg>34</span></div>
+            </article>
+            <article class="app-post">
+              <h4>周六一起去汉江骑车</h4>
+              <p>下午两点出发，骑到傍晚看日落，还差两个人。</p>
+              <div class="app-tags"><span class="tag tag--team">#组队</span></div>
+            </article>
+            <div class="app-tabbar">
+              <div class="app-tabbar__capsule">
+                <span class="is-active"><svg class="icon"><use href="#i-group"/></svg>社区</span>
+                <span><svg class="icon"><use href="#i-bell"/></svg>通知</span>
+                <span><svg class="icon"><use href="#i-user"/></svg>我的</span>
+              </div>
+              <span class="app-tabbar__fab"><svg class="icon"><use href="#i-add"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <figcaption>界面示意 · 演示内容</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────── 五个板块 ───────────── -->
+  <section class="section" id="boards">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="kicker">社区板块</p>
+        <h2>五个板块，各有各的用处</h2>
+        <p>打开 App，顶部一排板块随手切换。</p>
+      </header>
+      <ol class="boards">
+        <li class="board reveal">
+          <span class="board__no">01</span>
+          <h3>精选</h3>
+          <p>把各板块的帖子汇在一起，打开就能刷。</p>
+        </li>
+        <li class="board reveal">
+          <span class="board__no">02</span>
+          <h3>生活</h3>
+          <p>吃住行、办手续、周末去哪，日常经验都在这里。</p>
+        </li>
+        <li class="board reveal">
+          <span class="board__no">03</span>
+          <h3>学业互助</h3>
+          <p>按专业类型和方向写清需求，找同学答疑、搭伙。</p>
+        </li>
+        <li class="board board--hole reveal">
+          <span class="board__no">04</span>
+          <h3>碎碎念</h3>
+          <p>匿名、限时的树洞，说完到点就过期。</p>
+        </li>
+        <li class="board reveal">
+          <span class="board__no">05</span>
+          <h3>二手</h3>
+          <p>闲置转让，搬家、毕业、回国都用得上。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────── 社区：搜索与筛选 ───────────── -->
+  <section class="section" id="community">
+    <div class="wrap split">
+      <div class="split__copy reveal">
+        <p class="kicker">社区</p>
+        <h2>想看的内容，<br>筛一下就有</h2>
+        <ul class="points">
+          <li><svg class="icon"><use href="#i-search"/></svg><div><b>搜帖子，也搜标签</b>搜索结果可按综合、最新、最多点赞、最多评论、最多收藏排序，还能按发布时间缩小范围。</div></li>
+          <li><svg class="icon"><use href="#i-tag"/></svg><div><b>六类标签，可以多选</b>求助、经验、吐槽、资源、组队、建议，勾上几个就只看这几类。</div></li>
+          <li><svg class="icon"><use href="#i-group"/></svg><div><b>信任圈一键切换</b>全部、校友圈、仅本校——想看本校同学在聊什么，点一下就行。</div></li>
+          <li><svg class="icon"><use href="#i-like"/></svg><div><b>看完顺手互动</b>点赞、点踩、收藏、评论与回复，帖子也能分享出去。</div></li>
+        </ul>
+      </div>
+      <div class="split__visual reveal">
+        <div class="panel" role="img" aria-label="社区筛选面板示意">
+          <div class="panel__search"><svg class="icon"><use href="#i-search"/></svg>搜索帖子 / 标签</div>
+          <p class="panel__label">信任圈</p>
+          <div class="seg"><span class="is-active">全部</span><span>校友圈</span><span>仅本校</span></div>
+          <p class="panel__label">排序方式</p>
+          <div class="chips"><span class="chip is-active">时间</span><span class="chip">热门</span></div>
+          <p class="panel__label">类别标签</p>
+          <div class="chips">
+            <span class="tag tag--lg">全部</span>
+            <span class="tag tag--lg tag--help is-active">求助</span>
+            <span class="tag tag--lg tag--exp is-active">经验</span>
+            <span class="tag tag--lg tag--rant">吐槽</span>
+            <span class="tag tag--lg tag--res">资源</span>
+            <span class="tag tag--lg tag--team is-active">组队</span>
+            <span class="tag tag--lg tag--idea">建议</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 碎碎念（树洞） ───────────── -->
+  <section class="section section--hole" id="treehole">
+    <div class="wrap split split--reverse">
+      <div class="split__copy reveal">
+        <p class="kicker">碎碎念</p>
+        <h2>有些话，<br>匿名说比较轻松</h2>
+        <ul class="points">
+          <li><svg class="icon"><use href="#i-eye"/></svg><div><b>不显示你的账号</b>每条碎碎念以「晨光燕子」「晚风云雀」这样的匿名昵称出现。</div></li>
+          <li><svg class="icon"><use href="#i-education"/></svg><div><b>学校也可以藏起来</b>发布时可以选择显示学校，或者显示为「匿名学校」。</div></li>
+          <li><svg class="icon"><use href="#i-time"/></svg><div><b>设一个有效期</b>10 分钟、1 小时、6 小时、1 天、3 天、7 天，到点自动过期。</div></li>
+        </ul>
+        <div class="timers" aria-hidden="true">
+          <span>10分钟</span><span>1小时</span><span class="is-active">6小时</span><span>1天</span><span>3天</span><span>7天</span>
+        </div>
+      </div>
+      <div class="split__visual reveal">
+        <div class="murmurs" role="img" aria-label="碎碎念卡片示意">
+          <article class="murmur">
+            <header><span class="murmur__no">#128</span>晨光燕子<i>·</i><span class="murmur__school">匿名学校</span><span class="murmur__ttl">6小时后消失</span></header>
+            <p>期中考完了，成绩还没出来，但今晚先不想了。给自己点了一份炸鸡。</p>
+          </article>
+          <article class="murmur">
+            <header><span class="murmur__no">#129</span>晚风云雀<i>·</i><span class="murmur__school">示例大学</span><span class="murmur__ttl">1天后消失</span></header>
+            <p>第一次全程用韩语做完了小组发表，声音在抖，但是讲完了。</p>
+          </article>
+          <article class="murmur">
+            <header><span class="murmur__no">#130</span>青柠青鸟<i>·</i><span class="murmur__school">匿名学校</span><span class="murmur__ttl">52分钟后消失</span></header>
+            <p>有点想家，想吃妈妈做的西红柿炒蛋。</p>
+          </article>
+          <p class="caption">界面示意 · 演示内容</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 二手 ───────────── -->
+  <section class="section" id="market">
+    <div class="wrap split">
+      <div class="split__copy reveal">
+        <p class="kicker">二手</p>
+        <h2>闲置，<br>在同学之间流转</h2>
+        <ul class="points">
+          <li><svg class="icon"><use href="#i-image"/></svg><div><b>几步发布一件商品</b>最多 6 张图，价格可用韩元 ₩ 或人民币 ¥，也可以直接「免费送」。</div></li>
+          <li><svg class="icon"><use href="#i-tag"/></svg><div><b>信息写得明明白白</b>分类、成色、面交或邮寄、是否可议价，买家一眼看清。</div></li>
+          <li><svg class="icon"><use href="#i-search"/></svg><div><b>按分类和价格找</b>数码、书籍、家居、服饰、美妆、票券……还能设价格区间、按价格排序。</div></li>
+          <li><svg class="icon"><use href="#i-chat"/></svg><div><b>看中了就聊</b>点「想要」或「联系卖家」直接沟通；商品状态有在售、已预订、已售出。</div></li>
+        </ul>
+      </div>
+      <div class="split__visual reveal">
+        <div class="goods" role="img" aria-label="二手商品卡片示意">
+          <article class="good">
+            <div class="good__img good__img--a"><span class="good__state">在售</span><svg class="icon"><use href="#i-monitor"/></svg></div>
+            <h4>27 寸显示器，带原装支架</h4>
+            <div class="good__price">₩90,000<s>₩180,000</s></div>
+            <div class="good__specs"><span>数码</span><span>9成新</span><span>面交</span><span>可议价</span></div>
+          </article>
+          <article class="good">
+            <div class="good__img good__img--b"><span class="good__state">在售</span><svg class="icon"><use href="#i-book"/></svg></div>
+            <h4>韩语能力考试教材一套</h4>
+            <div class="good__price good__price--free">免费送</div>
+            <div class="good__specs"><span>书籍</span><span>8成新</span><span>都可</span></div>
+          </article>
+          <article class="good">
+            <div class="good__img good__img--c"><span class="good__state good__state--reserved">已预订</span><svg class="icon"><use href="#i-lamp"/></svg></div>
+            <h4>宿舍用小台灯</h4>
+            <div class="good__price">¥45</div>
+            <div class="good__specs"><span>家居</span><span>全新</span><span>邮寄</span></div>
+          </article>
+          <article class="good good--filter">
+            <p class="panel__label">价格区间</p>
+            <div class="range"><span>最低价</span><i></i><span>最高价</span></div>
+            <p class="panel__label">排序</p>
+            <div class="chips"><span class="chip is-active">最新</span><span class="chip">最热</span><span class="chip">价格低到高</span><span class="chip">价格高到低</span></div>
+          </article>
+          <p class="caption">界面示意 · 演示内容</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 发帖 ───────────── -->
+  <section class="section section--tint" id="compose">
+    <div class="wrap split split--reverse">
+      <div class="split__copy reveal">
+        <p class="kicker">发帖</p>
+        <h2>从一句话，<br>到一份讲清楚的求助</h2>
+        <ul class="points">
+          <li><svg class="icon"><use href="#i-education"/></svg><div><b>学业互助有固定格式</b>按「类型 / 方向 / 学校 / 需求 / 费用」填写，看帖的人不用再追问。</div></li>
+          <li><svg class="icon"><use href="#i-location"/></svg><div><b>图片、表情、位置</b>一帖最多 9 张图；在地图上点选地点，或者用当前位置。</div></li>
+          <li><svg class="icon"><use href="#i-lock"/></svg><div><b>谁能看，你来定</b>公开、校友圈、仅本校、仅自己，四种可见范围。</div></li>
+          <li><svg class="icon"><use href="#i-edit"/></svg><div><b>写到一半也不怕</b>没发出去的内容、发送失败的内容，会自动留在草稿箱。</div></li>
+        </ul>
+      </div>
+      <div class="split__visual reveal">
+        <div class="composer" role="img" aria-label="学业互助发帖示意">
+          <div class="composer__bar"><span>学业互助</span><em>发布帖子</em></div>
+          <h4>找一位同学一起准备统计学期末</h4>
+          <dl class="composer__fields">
+            <div><dt>类型</dt><dd><span class="chip is-active">商科</span><span class="chip">文科</span><span class="chip">工科</span><span class="chip">艺术</span><span class="chip">体育</span></dd></div>
+            <div><dt>方向</dt><dd>统计学 · 期末复习</dd></div>
+            <div><dt>学校</dt><dd>示例大学</dd></div>
+            <div><dt>需求</dt><dd>每周两次，一起刷往年题、互相讲题</dd></div>
+            <div><dt>费用</dt><dd>互助，不收费</dd></div>
+          </dl>
+          <div class="composer__tools">
+            <span><svg class="icon"><use href="#i-image"/></svg>图片</span>
+            <span><svg class="icon"><use href="#i-smile"/></svg>表情</span>
+            <span><svg class="icon"><use href="#i-location"/></svg>定位</span>
+            <span><svg class="icon"><use href="#i-tag"/></svg>标签</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg>校友圈</span>
+          </div>
+          <p class="caption">界面示意 · 演示内容</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 消息 ───────────── -->
+  <section class="section" id="message">
+    <div class="wrap split">
+      <div class="split__copy reveal">
+        <p class="kicker">消息</p>
+        <h2>互动归互动，<br>私聊归私聊</h2>
+        <ul class="points">
+          <li><svg class="icon"><use href="#i-bell"/></svg><div><b>提醒分开汇总</b>「评论与回复」和「互动反馈」（赞与收藏）各一栏，未读数一眼看到；系统消息单独收纳。</div></li>
+          <li><svg class="icon"><use href="#i-chat"/></svg><div><b>围绕帖子聊</b>每段私聊都挂在对应的帖子或商品下面，点标题就能回到原帖。</div></li>
+          <li><svg class="icon"><use href="#i-send"/></svg><div><b>文字、图片、表情</b>发错了可以撤回；会话可以置顶、静音、标为未读。</div></li>
+        </ul>
+      </div>
+      <div class="split__visual reveal">
+        <div class="chat" role="img" aria-label="私聊界面示意">
+          <div class="chat__stats">
+            <div><span class="chat__dot chat__dot--blue"><svg class="icon"><use href="#i-chat"/></svg></span>评论与回复<b>3</b></div>
+            <div><span class="chat__dot chat__dot--red"><svg class="icon"><use href="#i-heart"/></svg></span>互动反馈<b>12</b></div>
+          </div>
+          <div class="chat__head">关于帖子沟通<small>27 寸显示器，带原装支架</small></div>
+          <div class="chat__body">
+            <p class="bubble">你好，显示器还在吗？</p>
+            <p class="bubble bubble--me">在的，周末可以在学校正门面交。</p>
+            <p class="bubble">好，那周六下午三点可以吗？</p>
+            <p class="bubble bubble--me">可以，到时候见。</p>
+          </div>
+          <div class="chat__input"><span>输入消息...</span><svg class="icon"><use href="#i-smile"/></svg><svg class="icon"><use href="#i-image"/></svg></div>
+          <p class="caption">界面示意 · 演示内容</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 我的 / 账号 / 安全 ───────────── -->
+  <section class="section section--tint" id="more">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="kicker">我的 · 账号 · 安全</p>
+        <h2>细节也照顾到了</h2>
+      </header>
+      <div class="extras">
+        <article class="extra extra--wide reveal">
+          <span class="tile"><svg class="icon"><use href="#i-palette"/></svg></span>
+          <h3>换个主题色</h3>
+          <p>六种主题色点一下立即生效，个人主页还能换背景图。</p>
+          <ul class="swatches" aria-label="主题色">
+            <li><i style="background:#0F4D81"></i>深海蓝</li>
+            <li><i style="background:#2E7D6A"></i>松针绿</li>
+            <li><i style="background:#1C1C1E"></i>曜石黑</li>
+            <li><i style="background:#D8663C"></i>砂岩橙</li>
+            <li><i class="is-white" style="background:#FFFFFF"></i>纯白色</li>
+            <li><i style="background:#F06292"></i>樱花粉</li>
+          </ul>
+        </article>
+        <article class="extra reveal">
+          <span class="tile"><svg class="icon"><use href="#i-user"/></svg></span>
+          <h3>我的</h3>
+          <p>我的发布、收藏、参与和草稿，都集中在个人页；也可以去看别人的主页。</p>
+        </article>
+        <article class="extra reveal">
+          <span class="tile"><svg class="icon"><use href="#i-education"/></svg></span>
+          <h3>Edu 邮箱认证</h3>
+          <p>用学校邮箱认证后解锁校友圈；手机号可以在设置里验证并绑定。</p>
+        </article>
+        <article class="extra extra--wide reveal">
+          <span class="tile"><svg class="icon"><use href="#i-money"/></svg></span>
+          <h3>社区积分与等级</h3>
+          <p>内容被认可、被收藏可以获得积分，等级从 Lv1 到 Lv10。积分可用来高亮（30 积分）或置顶（100 积分）帖子，生效 12 小时。</p>
+        </article>
+        <article class="extra extra--wide reveal">
+          <span class="tile"><svg class="icon"><use href="#i-blocked"/></svg></span>
+          <h3>屏蔽与举报</h3>
+          <p>不想看的帖子可以隐藏，作者可以拉黑，违规内容可以举报；之后都能在「屏蔽与举报管理」里恢复或撤销。</p>
+        </article>
+        <article class="extra reveal">
+          <span class="tile"><svg class="icon"><use href="#i-share"/></svg></span>
+          <h3>分享与保存</h3>
+          <p>帖子可以用系统分享发给朋友，对方点开链接就回到 App 里的对应内容；图片可预览、保存到相册。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 下载（最后一屏） ───────────── -->
+  <section class="download" id="download">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <img class="download__logo" src="assets/logo.svg" alt="" width="64" height="64">
+        <h2>把留留鸟装进手机</h2>
+        <p>目前提供 Android 版，iOS 版正在路上。</p>
+      </header>
+
+      <div class="bento">
+        <!-- Android -->
+        <article class="card card--android card--accent reveal">
+          <div class="card__main">
+            <span class="tile tile--lg"><svg class="icon"><use href="#i-android"/></svg></span>
+            <h3>Android</h3>
+            <p class="card__desc">社区、碎碎念、二手、消息的完整体验，支持地图选点、系统分享和图片保存。</p>
+            <ul class="specs">
+              <li>版本 <span data-cfg="version">1.0.0</span></li>
+              <li data-cfg-chip="android.fileSize" data-empty="安装包大小待填">安装包大小待填</li>
+              <li data-cfg-chip="android.minOS" data-empty="最低系统版本待填">Android 7.0 及以上</li>
+              <li data-cfg-chip="android.abi" data-empty="架构待填">架构待填</li>
+            </ul>
+            <a class="btn btn--amber" id="android-download" href="#download" data-placeholder>
+              <svg class="icon"><use href="#i-download"/></svg><span>下载 APK</span>
+            </a>
+            <p class="card__hint" id="android-hint">【占位】下载地址尚未配置，请在 site-config.js 中填写 android.downloadUrl。</p>
+            <p class="card__hint">安装时如出现「未知来源应用」提示，请在系统设置中允许此来源安装。</p>
+          </div>
+          <figure class="qr">
+            <div class="qr__box" id="android-qr">
+              <svg class="qr__ph" viewBox="0 0 29 29" aria-hidden="true">
+                <path d="M2 2h7v7H2zM20 2h7v7h-7zM2 20h7v7H2z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M4.6 4.6h1.8v1.8H4.6zM22.6 4.6h1.8v1.8h-1.8zM4.6 22.6h1.8v1.8H4.6z" fill="currentColor"/>
+              </svg>
+              <span>二维码占位</span>
+            </div>
+            <figcaption>用手机扫码下载</figcaption>
+          </figure>
+        </article>
+
+        <!-- iOS -->
+        <article class="card card--ios reveal">
+          <span class="tile tile--lg"><svg class="icon"><use href="#i-mobile"/></svg></span>
+          <h3>iOS</h3>
+          <p class="card__desc">正在开发中，上线后会在这里更新。</p>
+          <div class="card__foot">
+            <span class="badge">即将推出</span>
+            <a class="btn btn--outline" id="ios-notify" href="#download" data-placeholder>
+              <svg class="icon"><use href="#i-heart"/></svg><span>想要 iOS 版</span>
+            </a>
+            <p class="card__hint" id="ios-hint">【占位】按钮链接待填（site-config.js 的 ios.notifyUrl）。</p>
+          </div>
+        </article>
+
+        <!-- 辅助卡片 -->
+        <article class="card card--mini reveal">
+          <h3>三步装好</h3>
+          <ol class="steps">
+            <li>下载 APK 安装包</li>
+            <li>按系统提示允许安装</li>
+            <li>打开留留鸟，登录或先随便逛逛</li>
+          </ol>
+        </article>
+        <article class="card card--mini reveal">
+          <h3>不登录也能逛</h3>
+          <p class="card__desc">在登录页点「随便逛逛」，以游客身份先看看社区里在聊什么。想发帖、评论和私聊时，再用手机号验证码登录。</p>
+        </article>
+        <article class="card card--mini reveal">
+          <h3>遇到问题？</h3>
+          <p class="card__desc">在 App 的「设置 → 提交建议与问题」里告诉我们：报错、体验问题、想要的新功能都可以。</p>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <span>© <span id="year">2026</span> 留留鸟 · 在韩留学生交流与互助</span>
+        <span>页面中的界面均为示意，帖子与商品为演示内容。</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="site-config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
